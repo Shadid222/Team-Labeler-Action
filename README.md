@@ -1,24 +1,18 @@
-# Team Labeler Action 👥
+# Team Labeler Action
 
-[![build](https://github.com/JulienKode/team-labeler-action/workflows/build/badge.svg)](https://github.com/JulienKode/team-labeler-action/actions)
-[![test](https://github.com/JulienKode/team-labeler-action/workflows/test/badge.svg)](https://github.com/JulienKode/team-labeler-action/actions)
-[![GitHub issues](https://img.shields.io/github/issues/JulienKode/team-labeler-action?style=flat-square)](https://github.com/JulienKode/team-labeler-action/issues)
-[![GitHub forks](https://img.shields.io/github/forks/JulienKode/team-labeler-action?style=flat-square)](https://github.com/JulienKode/team-labeler-action/network)
-[![GitHub stars](https://img.shields.io/github/stars/JulienKode/team-labeler-action?style=flat-square)](https://github.com/JulienKode/team-labeler-action/stargazers)
-[![GitHub license](https://img.shields.io/github/license/JulienKode/team-labeler-action?style=flat-square)](https://github.com/JulienKode/team-labeler-action/blob/master/LICENSE)
-[![Watch on GitHub](https://img.shields.io/github/watchers/JulienKode/team-labeler-action.svg?style=social)](https://github.com/JulienKode/team-labeler-action/watchers)
-[![Tweet](https://img.shields.io/twitter/url/https/github.com/JulienKode/team-labeler-action.svg?style=social)](https://twitter.com/intent/tweet?text=Checkout%20this%20library%20https%3A%2F%2Fgithub.com%2FJulienKode%2Fteam-labeler-action)
+Label your pull requests based on the author name.
 
-This repository provides a **GitHub action** to automatically **team label** on a **pull request** based author team.
-This is useful if multiple team are working on the same project.
+## Overview
+
+This repository provides a **GitHub action** that automatically applies a **team label** to a **pull request** based on the author's team. This is useful if multiple teams are working on the same project.
 
 ![example](./assets/example.png)
 
-## Configuration
+## Usage
 
 ### Create `.github/teams.yml`
 
-You need to provide a yml file that contains members of your teams:
+You need to provide a yml file that contains the members of your teams:
 
 ```yaml
 LightSide:
@@ -30,11 +24,9 @@ DarkSide:
   - '@Palpatine'
 ```
 
-### GitHub Team Support
+### GitHub team support
 
-You can also use GitHub team names to automatically apply labels based on team membership. To do this:
-
-Include team names in your configuration using the format `@organization/team-slug`:
+You can also use GitHub team names to apply labels based on team membership. Include team names in your configuration using the format `@organization/team-slug`:
 
 ```yaml
 FrontendTeam:
@@ -44,12 +36,10 @@ BackendTeam:
   - '@YourOrg/backend'
 ```
 
-## Usage
-
 ### Create `.github/workflows/team-labeler.yml`
 
-Create a workflow (eg: `.github/workflows/team-labeler.yml` see [Creating a Workflow file](https://help.github.com/en/articles/configuring-a-workflow#creating-a-workflow-file)) to utilize the labeler action.
-This action only needs the GITHUB_TOKEN secret as it interacts with the GitHub API to modify labels. It's working for pull request and issues. The action can be used as such:
+Create a workflow (eg: `.github/workflows/team-labeler.yml`, see [Creating a Workflow file](https://help.github.com/en/articles/configuring-a-workflow#creating-a-workflow-file)) to use the labeler action.
+This action only needs the GITHUB_TOKEN secret, as it interacts with the GitHub API to modify labels. It works for pull requests and issues. The action can be used as such:
 
 ```yaml
 on:
@@ -71,7 +61,7 @@ jobs:
         org-token: "${{ secrets.ORG_TOKEN }}"
 ```
 
-## Required Permissions
+### Required permissions
 
 1. **For basic functionality**, the workflow needs:
    - `contents: read`
@@ -83,5 +73,8 @@ jobs:
    - Add this token as a repository secret (e.g., `ORG_TOKEN`)
    - Pass this token to the action using the `org-token` parameter
 
-> Note: While the `issues:write` permission does allow for creating labels through GitHub's API.
+> Note: The `issues: write` permission allows creating labels through GitHub's API.
 
+## License
+
+This project is licensed under the Apache-2.0 license. See [LICENSE](./LICENSE) for details.
